@@ -165,6 +165,29 @@ prompts/             AI chat history
 - I used it to draft this README and the seed data.
 - I ran the whole test suite myself. A test caught a real bug in the generated code (the register response included the password hash), which was then fixed.
 
-**Reflection:** _Write this part in your own words before submitting - what you reviewed, what you changed, what you learnt, and where the AI was wrong or needed correcting._
+**Reflection:**
+
+I used Claude to plan the architecture and generate the first version of the backend, the tests and the React frontend. I did not treat the output as finished. I ran it myself on Windows, clicked through every feature, and fixed what broke.
+
+**What I reviewed and tested**
+- I ran both test suites (113 backend, 20 frontend) and went through the app as a user and as an admin: register, search and filters, booking, cancelling, and the admin screens.
+- I read the booking flow to understand how overselling is prevented. The seat check and the seat update happen in one SQLite transaction, so two people can't take the last seat.
+
+**Where the AI was wrong or needed correcting**
+- It first used better-sqlite3, which failed to install on my machine because it needed C++ build tools. I reported this, and the project was switched to the SQLite built into Node 22, which needs no compilation.
+- The sample events showed 12:30 am because the seed script used UTC. I noticed it in the UI, and I changed the seed to use local time.
+- After I deleted the database, my old login token still pointed to a user that no longer existed, and booking crashed. The fix was for the server to answer 401 instead of failing, with a test for it.
+- A test caught a security bug in the generated code: the register response included the password hash. It was fixed.
+
+**What I changed or did myself**
+- I set up the repository, committed the work in stages, fixed screenshot names that had a double extension, and took the screenshots.
+
+**What I learned**
+- A failing test is useful evidence: the password-hash bug and the stale-token crash were both found by running things, not by reading the code.
+- Booking rules (ticket count, no past events, cancel only before the start) belong in small pure functions that are easy to test on their own.
+- Generated code still needs someone to run it and ask what happens in the unhappy cases.
+
+**About the commit history**
+I wrote the code with Claude first, then committed it in stages, with test commits before the matching feature commits. The history follows the red-green order, but it was built after the fact, not by writing each test first. AI-assisted commits carry a Co-authored-by line, and the full conversation is in `prompts/`.
 
 The complete, unedited conversation history is in [`prompts/`](prompts/).
