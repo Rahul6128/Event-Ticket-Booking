@@ -1,0 +1,30 @@
+
+ RUN  v5.1.2 /home/claude/event-ticket-booking/frontend
+
+ ✓ src/components/BookDialog.test.tsx > BookDialog > shows the running total as the quantity changes 161ms
+ ✓ src/components/BookDialog.test.tsx > BookDialog > does not allow more tickets than there are seats 33ms
+ ✓ src/components/BookDialog.test.tsx > BookDialog > disables confirm for an invalid quantity 43ms
+ ✓ src/components/BookDialog.test.tsx > BookDialog > sends the booking and reports success 33ms
+ ✓ src/components/BookDialog.test.tsx > BookDialog > shows the server error when booking fails 23ms
+ ✓ src/components/EventCard.test.tsx > EventCard > lets the user book an open event 85ms
+ ✓ src/components/EventCard.test.tsx > EventCard > disables the button when sold out 5ms
+ ✓ src/components/EventCard.test.tsx > EventCard > disables the button when the event has started 5ms
+ ✓ src/components/EventCard.test.tsx > EventCard > shows the remaining seats 9ms
+ ✓ src/pages/MyBookingsPage.test.tsx > BookingRow > offers Cancel for a booking that can still be cancelled 67ms
+ ✓ src/pages/MyBookingsPage.test.tsx > BookingRow > hides Cancel once the booking can no longer be cancelled 8ms
+ ✓ src/pages/MyBookingsPage.test.tsx > BookingRow > shows a cancelled booking as cancelled without a Cancel button 5ms
+ ✓ src/lib/eventStatus.test.ts > getEventStatus > is open for a future event with seats 1ms
+ ✓ src/lib/eventStatus.test.ts > getEventStatus > is sold out when no seats remain 0ms
+ ✓ src/lib/eventStatus.test.ts > getEventStatus > is started once the start time has passed 0ms
+ ✓ src/lib/eventStatus.test.ts > getEventStatus > treats the exact start time as started 0ms
+ ✓ src/lib/eventStatus.test.ts > getEventStatus > reports started even if the event is also sold out 0ms
+ ✓ src/lib/format.test.ts > formatPrice > shows zero as Free 1ms
+ ✓ src/lib/format.test.ts > formatPrice > formats rupees with grouping 1ms
+ ✓ src/lib/format.test.ts > toLocalInputValue > produces the datetime-local format 0ms
+
+ Test Files  5 passed (5)
+      Tests  20 passed (20)
+   Start at  06:54:04
+   Duration  4.17s (environment 62%, tests 13%, setup 12%, import 7%, worker 3%, transform 2%)
+
+

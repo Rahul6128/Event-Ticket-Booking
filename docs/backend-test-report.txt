@@ -1,0 +1,155 @@
+
+ RUN  v5.1.2 /home/claude/event-ticket-booking/backend
+      Coverage enabled with v8
+
+ ✓ tests/events.test.ts > POST /api/events > lets an admin create an event 70ms
+ ✓ tests/events.test.ts > POST /api/events > normalises the event code to upper case 15ms
+ ✓ tests/events.test.ts > POST /api/events > forbids regular users 15ms
+ ✓ tests/events.test.ts > POST /api/events > rejects a duplicate event code 16ms
+ ✓ tests/events.test.ts > POST /api/events > treats codes that differ only in case as duplicates 20ms
+ ✓ tests/events.test.ts > POST /api/events > rejects an event in the past 35ms
+ ✓ tests/events.test.ts > POST /api/events > rejects negative price 19ms
+ ✓ tests/events.test.ts > POST /api/events > rejects fractional seats 15ms
+ ✓ tests/events.test.ts > POST /api/events > rejects negative seats 13ms
+ ✓ tests/events.test.ts > POST /api/events > rejects unknown category 14ms
+ ✓ tests/events.test.ts > POST /api/events > rejects invalid date 13ms
+ ✓ tests/events.test.ts > POST /api/events > rejects bad code 17ms
+ ✓ tests/events.test.ts > POST /api/events > rejects string price 14ms
+ ✓ tests/events.test.ts > GET /api/events > lists upcoming events in date order 17ms
+ ✓ tests/events.test.ts > GET /api/events > hides events that have already started 19ms
+ ✓ tests/events.test.ts > GET /api/events/search > finds by name, ignoring case and matching part of the word 22ms
+ ✓ tests/events.test.ts > GET /api/events/search > finds by venue 19ms
+ ✓ tests/events.test.ts > GET /api/events/search > finds by category 25ms
+ ✓ tests/events.test.ts > GET /api/events/search > finds by date range, including the whole last day 25ms
+ ✓ tests/events.test.ts > GET /api/events/search > finds by price range 20ms
+ ✓ tests/events.test.ts > GET /api/events/search > combines filters 23ms
+ ✓ tests/events.test.ts > GET /api/events/search > returns an empty list when nothing matches 26ms
+ ✓ tests/events.test.ts > GET /api/events/search > treats % and _ in the search text literally 18ms
+ ✓ tests/events.test.ts > GET /api/events/search > is not routed to /:id 21ms
+ ✓ tests/events.test.ts > GET /api/events/search > rejects reversed price range 21ms
+ ✓ tests/events.test.ts > GET /api/events/search > rejects reversed dates 18ms
+ ✓ tests/events.test.ts > GET /api/events/search > rejects invalid date 22ms
+ ✓ tests/events.test.ts > GET /api/events/search > rejects non numeric price 18ms
+ ✓ tests/events.test.ts > GET /api/events/search > rejects unknown category 31ms
+ ✓ tests/events.test.ts > GET /api/events/:id > returns the event 15ms
+ ✓ tests/events.test.ts > GET /api/events/:id > 404s for an unknown event 13ms
+ ✓ tests/events.test.ts > GET /api/events/:id > 400s for a bad id 13ms
+ ✓ tests/events.test.ts > PUT /api/events/:id > lets an admin update details 16ms
+ ✓ tests/events.test.ts > PUT /api/events/:id > forbids regular users 15ms
+ ✓ tests/events.test.ts > PUT /api/events/:id > rejects a code that belongs to another event 17ms
+ ✓ tests/events.test.ts > PUT /api/events/:id > allows keeping the event's own code 15ms
+ ✓ tests/events.test.ts > PUT /api/events/:id > does not let seats be edited directly 16ms
+ ✓ tests/events.test.ts > PUT /api/events/:id > rejects moving the event into the past 17ms
+ ✓ tests/events.test.ts > PUT /api/events/:id > 404s for an unknown event 13ms
+ ✓ tests/events.test.ts > PUT /api/events/:id > does not change existing bookings' total when the price changes 21ms
+ ✓ tests/events.test.ts > DELETE /api/events/:id > lets an admin delete an event 20ms
+ ✓ tests/events.test.ts > DELETE /api/events/:id > forbids regular users 21ms
+ ✓ tests/events.test.ts > DELETE /api/events/:id > refuses while there are confirmed bookings 16ms
+ ✓ tests/events.test.ts > DELETE /api/events/:id > works once every booking has been cancelled 18ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > books tickets and reduces the available seats 99ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > stores total price as ticket price x tickets 20ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > records the time of booking 19ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > lets someone take the last seats 22ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > requires a login 24ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects tickets that are zero and leaves seats alone 21ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects tickets that are negative and leaves seats alone 22ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects tickets that are fractional and leaves seats alone 25ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects tickets that are a string and leaves seats alone 20ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects tickets that are missing and leaves seats alone 20ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects more tickets than seats left and leaves seats alone 24ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects booking a sold out event 22ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects booking an event that already started 24ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > 404s for an unknown event 23ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > never oversells when several bookings race for the last seats 24ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/add-seats > lets an admin add seats 20ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/add-seats > forbids regular users 20ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/add-seats > rejects {"seats":0} 26ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/add-seats > rejects {"seats":-5} 19ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/add-seats > rejects {"seats":2.5} 26ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/add-seats > rejects {"seats":"ten"} 28ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/add-seats > rejects {} 26ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/add-seats > 404s for an unknown event 19ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/add-seats > makes a sold out event bookable again 24ms
+ ✓ tests/bookings.test.ts > GET /api/bookings/me > lists only the logged in user's bookings, newest first 27ms
+ ✓ tests/bookings.test.ts > GET /api/bookings/me > returns an empty list for a user with no bookings 18ms
+ ✓ tests/bookings.test.ts > GET /api/bookings/me > marks bookings as no longer cancellable once the event starts 19ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > cancels the booking and gives the seats back 22ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > does not let another user cancel it 21ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > does not let an admin cancel someone else's booking either 19ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > cannot be cancelled twice, and seats are only returned once 27ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > cannot be cancelled after the event has started 22ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > 404s for an unknown booking 17ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > keeps the cancelled booking in the history 22ms
+ ✓ tests/bookings.test.ts > unknown routes > return a JSON 404 17ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > creates a user and returns a token 96ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > never returns the password hash 10ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > stores the password hashed, not in plain text 7ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > ignores a role sent by the client 6ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects a duplicate email, whatever the casing 9ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects missing name 5ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects bad email 4ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects short password 4ms
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects empty body 4ms
+ ✓ tests/auth.test.ts > POST /api/auth/login > logs in with the right credentials 9ms
+ ✓ tests/auth.test.ts > POST /api/auth/login > gives the same error for a wrong password and an unknown email 10ms
+ ✓ tests/auth.test.ts > route protection > rejects requests without a token 4ms
+ ✓ tests/auth.test.ts > route protection > rejects a garbage token 4ms
+ ✓ tests/auth.test.ts > route protection > lets a valid token through 8ms
+ ✓ tests/auth.test.ts > route protection > answers malformed JSON with a 400, not a crash 6ms
+ ✓ tests/bookingRules.test.ts > validateTicketCount > accepts a whole number within the available seats 2ms
+ ✓ tests/bookingRules.test.ts > validateTicketCount > accepts exactly the number of seats left 0ms
+ ✓ tests/bookingRules.test.ts > validateTicketCount > rejects 0 tickets 1ms
+ ✓ tests/bookingRules.test.ts > validateTicketCount > rejects -1 tickets 0ms
+ ✓ tests/bookingRules.test.ts > validateTicketCount > rejects -100 tickets 0ms
+ ✓ tests/bookingRules.test.ts > validateTicketCount > rejects non-integer value 1.5 0ms
+ ✓ tests/bookingRules.test.ts > validateTicketCount > rejects non-integer value NaN 0ms
+ ✓ tests/bookingRules.test.ts > validateTicketCount > rejects non-integer value Infinity 0ms
+ ✓ tests/bookingRules.test.ts > validateTicketCount > rejects non-integer value 2 0ms
+ ✓ tests/bookingRules.test.ts > validateTicketCount > rejects non-integer value null 0ms
+ ✓ tests/bookingRules.test.ts > validateTicketCount > rejects non-integer value undefined 0ms
+ ✓ tests/bookingRules.test.ts > validateTicketCount > rejects non-integer value true 0ms
+ ✓ tests/bookingRules.test.ts > validateTicketCount > rejects more tickets than seats left 0ms
+ ✓ tests/bookingRules.test.ts > validateTicketCount > says sold out when nothing is left 0ms
+ ✓ tests/bookingRules.test.ts > hasStarted > is true for a past start time 0ms
+ ✓ tests/bookingRules.test.ts > hasStarted > is true at the exact start time 0ms
+ ✓ tests/bookingRules.test.ts > hasStarted > is false for a future start time 0ms
+ ✓ tests/bookingRules.test.ts > money > converts to cents without float drift 0ms
+ ✓ tests/bookingRules.test.ts > money > multiplies price by ticket count 0ms
+
+ Test Files  4 passed (4)
+      Tests  113 passed (113)
+   Start at  07:25:36
+   Duration  3.13s (tests 73%, import 23%, worker 2%, transform 2%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   96.65 |       86 |   95.95 |   96.95 |                   
+ src               |   94.44 |       48 |   78.94 |   95.38 |                   
+  app.ts           |      90 |       50 |   33.33 |   94.73 | 26                
+  config.ts        |   33.33 |        0 |       0 |   33.33 | 11,20             
+  db.ts            |     100 |      100 |     100 |     100 |                   
+  errors.ts        |     100 |      100 |     100 |     100 |                   
+  serializers.ts   |     100 |      100 |     100 |     100 |                   
+  types.ts         |     100 |      100 |     100 |     100 |                   
+  validation.ts    |     100 |    66.66 |     100 |     100 | 58,61             
+ src/domain        |     100 |    91.66 |     100 |     100 |                   
+  bookingRules.ts  |     100 |    91.66 |     100 |     100 | 18                
+  money.ts         |     100 |      100 |     100 |     100 |                   
+ src/middleware    |      92 |    92.85 |     100 |    91.3 |                   
+  auth.ts          |     100 |      100 |     100 |     100 |                   
+  errorHandler.ts  |   81.81 |    83.33 |     100 |   81.81 | 18-19             
+ src/repositories  |     100 |      100 |     100 |     100 |                   
+  ...Repository.ts |     100 |      100 |     100 |     100 |                   
+  ...Repository.ts |     100 |      100 |     100 |     100 |                   
+  ...Repository.ts |     100 |      100 |     100 |     100 |                   
+ src/routes        |     100 |      100 |     100 |     100 |                   
+  authRoutes.ts    |     100 |      100 |     100 |     100 |                   
+  bookingRoutes.ts |     100 |      100 |     100 |     100 |                   
+  eventRoutes.ts   |     100 |      100 |     100 |     100 |                   
+ src/services      |   94.94 |    90.76 |     100 |    95.4 |                   
+  authService.ts   |   85.71 |       80 |     100 |   88.88 | 33-34             
+  ...ingService.ts |   96.87 |    92.85 |     100 |   96.29 | 32                
+  eventService.ts  |   97.82 |    92.68 |     100 |   97.61 | 58                
+-------------------|---------|----------|---------|---------|-------------------
